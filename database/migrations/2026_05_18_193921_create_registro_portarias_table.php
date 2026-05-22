@@ -6,22 +6,25 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('registro_portarias', function (Blueprint $table) {
+        Schema::create('registros_portaria', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('aluno_id')->constrained('alunos')->onDelete('cascade');
+            $table->foreignId('autorizacao_id')->nullable()->constrained('autorizacoes_saida')->onDelete('set null');
+            $table->enum('tipo', ['entrada', 'saida']);
+            $table->foreignId('validado_por')->constrained('users');
+            $table->text('observacao')->nullable();
+            $table->timestamp('data_hora');
             $table->timestamps();
+
+            $table->index(['aluno_id', 'data_hora']);
+            $table->index(['tipo', 'data_hora']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('registro_portarias');
+        Schema::dropIfExists('registros_portaria');
     }
 };
