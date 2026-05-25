@@ -12,7 +12,7 @@
 
                     <div class="flex justify-between items-center mb-6">
                         <h3 class="text-lg font-bold">Lista de Alunos</h3>
-                        <a href="{{ route('alunos.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition">
+                        <a href="{{ route('alunos.create') }}" class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded transition">
                             + Novo Aluno
                         </a>
                     </div>

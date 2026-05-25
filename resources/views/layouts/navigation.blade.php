@@ -16,6 +16,21 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+               <x-nav-link :href="route('alunos.index')" :active="request()->routeIs('alunos.*')">
+    {{ __('Aluno') }}
+</x-nav-link>
+                    <x-nav-link :href="route('alunos.index')" :active="request()->routeIs('alunos.*')">
+                        {{ __('Lista de Alunos') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('autorizacoes.index')" :active="request()->routeIs('autorizacoes.index')">
+                        {{ __('Autorizações') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('portaria.index')" :active="request()->routeIs('portaria.*')">
+                        {{ __('Portaria') }}
+                    </x-nav-link>
                 </div>
             </div>
 

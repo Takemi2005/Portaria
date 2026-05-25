@@ -45,9 +45,9 @@
                             <input type="file" name="foto" accept="image/*" class="mt-1 block w-full">
                         </div>
 
-                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded transition">
-                            💾 Cadastrar
-                        </button>
+                       <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-gray-900 px-6 py-2 rounded transition">
+    💾 Cadastrar
+</button>
                     </form>
 
                 </div>

@@ -96,16 +96,18 @@ class PortariaController extends Controller
             ]);
         }
 
+        // Para ENTRADA, também exigir autorização prévia: mantenha o vínculo
         $aluno->update(['status' => $tipo === 'saida' ? 'saiu' : 'em_sala']);
 
         $registro = RegistroPortaria::create([
             'aluno_id' => $aluno->id,
-            'autorizacao_id' => $autorizacao->id,
+            'autorizacao_id' => $autorizacao?->id,
             'tipo' => $tipo,
             'validado_por' => auth()->id(),
             'observacao' => $request->input('observacao'),
             'data_hora' => now(),
         ]);
+
 
         $this->dispararNotificacoes($aluno, $responsavel, $tipo, $autorizacao, $registro);
 
